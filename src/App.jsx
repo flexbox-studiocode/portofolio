@@ -10,6 +10,7 @@ import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 import useSmoothScroll from './hooks/useSmoothScroll';
 import useReveal from './hooks/useReveal';
+import { channels } from './data/content';
 const legacy = {
   karya: '/karya',
   layanan: '/layanan',
@@ -42,7 +43,7 @@ const meta = {
   ],
   '/kontak': [
     'Mari bahas website Anda',
-    'Ceritakan usaha Anda lewat WhatsApp 0851-3697-1361, email admin@flexboxstudio.site, atau Instagram @flexbox.dev.',
+    `Ceritakan usaha Anda lewat ${channels.map(([label, , text]) => `${label} ${text}`).join(', ')}.`,
   ],
 };
 export default function App() {

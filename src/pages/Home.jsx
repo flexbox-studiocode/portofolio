@@ -1,22 +1,17 @@
 import works from '../data/works';
-import { services, stages, questions, testimonials } from '../data/content';
+import {
+  services,
+  stages,
+  questions,
+  testimonials,
+  team,
+} from '../data/content';
 import LineTitle from '../components/LineTitle';
 import Button from '../components/Button';
 import ProjectCard from '../components/ProjectCard';
 import TeamSection from '../components/TeamSection';
 
 const hero = works.find((work) => work.id === 'smktelkom');
-
-const photos = [
-  [
-    '/images/process-phone.jpg',
-    'Tangan mengetik di laptop dengan ponsel di sampingnya',
-  ],
-  [
-    '/images/process-sketch.jpg',
-    'Dinding penuh catatan tulisan tangan di atas meja kerja',
-  ],
-];
 
 export default function Home({ onOpen }) {
   return (
@@ -33,9 +28,8 @@ export default function Home({ onOpen }) {
             />
             <div className="hero-foot" data-hero-support>
               <p>
-                Kami menyusun informasi usaha Anda menjadi website yang mudah
-                dibaca, cepat dibuka di ponsel, dan memudahkan pelanggan
-                menghubungi Anda.
+                Desain yang nyaman dilihat. Informasi yang mudah ditemukan. Kami
+                bantu usaha Anda tampil lebih siap di internet.
               </p>
               <div className="hero-actions">
                 <Button href="/kontak">Hubungi kami</Button>
@@ -62,16 +56,6 @@ export default function Home({ onOpen }) {
                     height="750"
                     fetchPriority="high"
                   />
-                  {hero.annotations.map((note, i) => (
-                    <span
-                      className="fig-pin"
-                      key={note.text}
-                      style={{ left: `${note.x}%`, top: `${note.y}%` }}
-                      aria-hidden="true"
-                    >
-                      {i + 1}
-                    </span>
-                  ))}
                 </div>
               </div>
               <div className="device-phone">
@@ -86,32 +70,63 @@ export default function Home({ onOpen }) {
             </div>
             <figcaption>
               <span className="fig-title">
-                <span className="project-code">Fig. 01</span> Karya ·{' '}
+                <span className="project-code">Karya pilihan</span>
                 {hero.name}
               </span>
-              <ol className="fig-notes">
-                {hero.annotations.map((note) => (
-                  <li key={note.text}>{note.text}</li>
-                ))}
-              </ol>
+              <a className="hero-work-link" href="/karya">
+                Lihat proyek <span aria-hidden="true">↗</span>
+              </a>
             </figcaption>
           </figure>
         </div>
       </section>
 
+      <div className="container studio-capabilities" aria-label="Bidang studio">
+        <span>Desain & pengembangan website</span>
+        <ul>
+          <li>Web Engineering</li>
+          <li>UI/UX Design</li>
+          <li>Digital Solutions</li>
+        </ul>
+      </div>
+
       <section
         className="section container studio"
         aria-labelledby="studio-title"
       >
-        <figure className="studio-media media-card" data-reveal="media">
-          <img
-            src="/images/process-meeting.jpg"
-            alt="Beberapa orang bekerja bersama di depan laptop"
-            width="2048"
-            height="1536"
-            loading="lazy"
-          />
-        </figure>
+        <div className="studio-board" data-reveal>
+          <div className="studio-board-top">
+            <img src="/logo.svg" alt="" width="32" height="32" />
+            <span>Independent digital studio</span>
+          </div>
+          <p className="studio-board-title">
+            Ide Anda.
+            <br />
+            Kami bangun
+            <br />
+            <span>bersama.</span>
+          </p>
+          <div className="studio-board-bottom">
+            <div className="studio-people" aria-hidden="true">
+              {team.slice(0, 3).map((member) => (
+                <span key={member.name}>
+                  <img
+                    src={member.photo}
+                    alt=""
+                    width="1066"
+                    height="1600"
+                    loading="lazy"
+                  />
+                </span>
+              ))}
+            </div>
+            <p>
+              Lima orang.
+              <br />
+              Desain hingga pengembangan.
+            </p>
+          </div>
+        </div>
         <div className="studio-copy" data-reveal>
           <p className="label" data-index="01">
             Tentang studio
@@ -129,8 +144,6 @@ export default function Home({ onOpen }) {
           </Button>
         </div>
       </section>
-
-      <TeamSection />
 
       <section
         className="section container home-services"
@@ -157,9 +170,11 @@ export default function Home({ onOpen }) {
           ))}
           <div className="service-card-dark-wrap" data-reveal>
             <a className="service-card service-card-dark" href="/kontak">
-              <span className="service-number">04</span>
               <h3>Belum yakin yang mana?</h3>
               <p>Ceritakan usaha Anda. Kami bantu memilih.</p>
+              <span className="service-cta-arrow" aria-hidden="true">
+                ↗
+              </span>
             </a>
           </div>
         </div>
@@ -185,6 +200,8 @@ export default function Home({ onOpen }) {
           </div>
         </div>
       </section>
+
+      <TeamSection />
 
       {testimonials.length > 0 && (
         <section
@@ -221,20 +238,20 @@ export default function Home({ onOpen }) {
         className="section container process"
         aria-labelledby="process-title"
       >
-        <div className="process-media" data-reveal="media">
-          {photos.map(([src, alt]) => (
-            <figure className="media-card" key={src}>
-              <img src={src} alt={alt} loading="lazy" />
-            </figure>
-          ))}
-        </div>
+        <header className="process-heading" data-reveal>
+          <p className="label" data-index="04">
+            Proses
+          </p>
+          <h2 id="process-title">Jelas dari percakapan pertama.</h2>
+          <p>
+            Anda tahu apa yang dikerjakan, kapan memberi masukan, dan apa
+            langkah berikutnya.
+          </p>
+          <a className="text-link" href="/layanan#proses">
+            Kenali proses kami <span aria-hidden="true">↗</span>
+          </a>
+        </header>
         <div className="process-copy">
-          <header data-reveal>
-            <p className="label" data-index="04">
-              Proses
-            </p>
-            <h2 id="process-title">Jelas dari percakapan pertama.</h2>
-          </header>
           <ol className="process-steps">
             {stages.map((stage) => (
               <li key={stage.number} data-reveal>

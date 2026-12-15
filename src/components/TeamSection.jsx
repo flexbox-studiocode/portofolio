@@ -1,4 +1,6 @@
-import { team } from '../data/content';
+import { team, channels } from '../data/content';
+
+const instagram = channels.find(([label]) => label === 'Instagram');
 
 export default function TeamSection() {
   return (
@@ -45,13 +47,11 @@ export default function TeamSection() {
       </ol>
       <footer className="team-footer" data-reveal>
         <p>Lima peran yang saling melengkapi.</p>
-        <a
-          href="https://www.instagram.com/flexbox.dev/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Keseharian kami di Instagram <span aria-hidden="true">↗</span>
-        </a>
+        {instagram && (
+          <a href={instagram[1]} target="_blank" rel="noreferrer">
+            Keseharian kami di Instagram <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </footer>
     </section>
   );

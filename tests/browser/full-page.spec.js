@@ -76,7 +76,7 @@ test('local fonts, all FAQ items and contact form hands off to WhatsApp', async 
     page.getByRole('link', { name: 'admin@flexboxstudio.site' }),
   ).toHaveAttribute('href', 'mailto:admin@flexboxstudio.site');
   await expect(
-    page.getByRole('contentinfo').getByRole('link', { name: 'Instagram' }),
+    page.getByRole('contentinfo').getByRole('link', { name: /Instagram/ }),
   ).toHaveAttribute('href', 'https://instagram.com/flexbox.dev');
   await page.evaluate(() => {
     window.open = (url) => {
