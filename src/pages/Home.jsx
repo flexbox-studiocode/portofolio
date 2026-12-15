@@ -11,8 +11,6 @@ import Button from '../components/Button';
 import ProjectCard from '../components/ProjectCard';
 import TeamSection from '../components/TeamSection';
 
-const hero = works.find((work) => work.id === 'smktelkom');
-
 export default function Home({ onOpen }) {
   return (
     <>
@@ -20,64 +18,60 @@ export default function Home({ onOpen }) {
         <div className="container hero-inner">
           <div className="hero-copy">
             <p className="label" data-hero-support>
-              Flexbox · Studio website untuk UMKM
+              Startup teknologi · Flexbox
             </p>
-            <LineTitle
-              id="hero-title"
-              lines={['Website yang jelas', 'untuk usaha Anda.']}
-            />
+            <LineTitle id="hero-title" lines={['Kenalan dengan', 'Flexbox.']} />
             <div className="hero-foot" data-hero-support>
               <p>
-                Desain yang nyaman dilihat. Informasi yang mudah ditemukan. Kami
-                bantu usaha Anda tampil lebih siap di internet.
+                Kami startup teknologi yang berfokus pada pengembangan website,
+                desain UI/UX, dan solusi digital untuk UMKM serta usaha lokal.
               </p>
               <div className="hero-actions">
-                <Button href="/kontak">Hubungi kami</Button>
-                <a className="button-outline" href="/karya">
-                  Lihat karya
+                <Button href="/tentang">Kenali Flexbox</Button>
+                <a className="button-outline" href="/layanan">
+                  Lihat layanan
                 </a>
               </div>
             </div>
           </div>
-          <figure className="hero-visual" data-hero-visual>
-            <div className="hero-devices">
-              <div className="device-laptop">
-                <div className="device-bar" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <div className="hero-preview">
-                  <img
-                    className="project-shot"
-                    src={`/images/works/${hero.image}.webp`}
-                    alt={`Tampilan desktop website ${hero.name}`}
-                    width="1200"
-                    height="750"
-                    fetchPriority="high"
-                  />
-                </div>
-              </div>
-              <div className="device-phone">
-                <img
-                  className="project-shot"
-                  src={`/images/works/${hero.image}-mobile.webp`}
-                  alt={`Tampilan mobile website ${hero.name}`}
-                  width="585"
-                  height="1266"
-                />
-              </div>
-            </div>
-            <figcaption>
-              <span className="fig-title">
-                <span className="project-code">Karya pilihan</span>
-                {hero.name}
+          <aside
+            className="hero-brand-panel"
+            data-hero-visual
+            aria-label="Flexbox — Flexible Innovation in Technology"
+          >
+            <p className="hero-brand-top">Desain & pengembangan digital</p>
+            <div className="hero-brand-identity">
+              <img src="/logo.svg" width="96" height="96" alt="" />
+              <span>
+                Flexbox<span className="hero-brand-dot">.</span>
               </span>
-              <a className="hero-work-link" href="/karya">
-                Lihat proyek <span aria-hidden="true">↗</span>
-              </a>
-            </figcaption>
-          </figure>
+              <p>
+                Flexible Innovation
+                <br />
+                in Technology.
+              </p>
+            </div>
+            <div className="hero-brand-bottom">
+              <div className="studio-people" aria-hidden="true">
+                {team.map((member) => (
+                  <span key={member.name}>
+                    <img
+                      src={member.photo}
+                      alt=""
+                      width="1066"
+                      height="1600"
+                      loading="eager"
+                    />
+                  </span>
+                ))}
+              </div>
+              <p>
+                Lima orang.
+                <br />
+                Satu tim yang saling melengkapi.
+              </p>
+            </div>
+          </aside>
         </div>
       </section>
 

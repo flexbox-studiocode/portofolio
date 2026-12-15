@@ -495,50 +495,6 @@ button {
 
 /* ---------- Project cards ---------- */
 /* Karya gallery: CSS flexbox, switchable between wrap / row / column. */
-.flex-toggle {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 32px;
-}
-.flex-toggle-prop {
-  margin-right: 8px;
-  font-family: var(--font-primary);
-  font-size: var(--text-small);
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--color-text-muted);
-}
-.flex-toggle button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--color-control-border);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-text);
-  font: inherit;
-  font-size: var(--text-small);
-  font-weight: 600;
-  cursor: pointer;
-}
-.flex-toggle code {
-  font-family: var(--font-primary);
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--color-accent-text);
-}
-.flex-toggle button[aria-pressed='true'] {
-  border-color: var(--color-text);
-  background: var(--color-text);
-  color: var(--color-surface);
-}
-.flex-toggle button[aria-pressed='true'] code {
-  color: var(--color-accent-hover);
-}
 .project-flex {
   display: flex;
   gap: 24px;

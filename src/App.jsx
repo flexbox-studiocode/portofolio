@@ -26,8 +26,8 @@ const SITE = 'https://flexbox-portofolio.vercel.app';
 // [judul tab, deskripsi untuk Google dan pratinjau share]
 const meta = {
   '/': [
-    'Website yang jelas untuk usaha Anda',
-    'Tim kecil yang membuat website bisnis, katalog produk, dan pembaruan website untuk UMKM dan usaha lokal.',
+    'Kenalan dengan Flexbox',
+    'Flexbox adalah startup teknologi yang berfokus pada pengembangan website, desain UI/UX, dan solusi digital untuk UMKM serta usaha lokal.',
   ],
   '/karya': [
     'Karya kami',
