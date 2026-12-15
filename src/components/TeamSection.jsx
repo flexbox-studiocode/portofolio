@@ -6,21 +6,19 @@ export default function TeamSection() {
       className="container section team-section"
       aria-labelledby="team-title"
     >
-      <div className="support-section-heading" data-reveal>
-        <p className="eyebrow">Tim Flexbox</p>
-        <h2 id="team-title">Lima orang, satu arah.</h2>
+      <header className="team-heading" data-reveal>
+        <div>
+          <p className="eyebrow">Kenali tim kami</p>
+          <h2 id="team-title">Orang di balik Flexbox.</h2>
+        </div>
         <p className="team-intro">
-          Kenali orang-orang di balik desain, kode, dan setiap website yang kami
-          bangun bersama.
+          Dari rancangan pertama sampai website siap digunakan, kami
+          mengerjakannya bersama.
         </p>
-      </div>
+      </header>
       <ol className="member-grid">
         {team.map((member, i) => (
-          <li
-            className={`member-card ${i === 0 ? 'is-lead' : ''}`}
-            key={member.name}
-            data-reveal
-          >
+          <li className="member-card" key={member.name} data-reveal>
             <div className="member-photo">
               <img
                 src={member.photo}
@@ -32,20 +30,29 @@ export default function TeamSection() {
               />
             </div>
             <div className="member-copy">
-              <div className="member-top">
-                <span className="member-position">{member.role}</span>
+              <div className="member-name-row">
+                <h3>{member.name}</h3>
                 <span className="member-index" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}/
-                  {String(team.length).padStart(2, '0')}
+                  {String(i + 1).padStart(2, '0')}
                 </span>
               </div>
-              <h3>{member.name}</h3>
               <p className="member-specialty">{member.specialty}</p>
+              <p className="member-position">{member.role}</p>
               <p className="member-focus">{member.focus}</p>
             </div>
           </li>
         ))}
       </ol>
+      <footer className="team-footer" data-reveal>
+        <p>Lima peran yang saling melengkapi.</p>
+        <a
+          href="https://www.instagram.com/flexbox.dev/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Keseharian kami di Instagram <span aria-hidden="true">↗</span>
+        </a>
+      </footer>
     </section>
   );
 }

@@ -609,136 +609,159 @@ details[open] .faq-indicator::after {
 }
 
 /* ---------- Team ---------- */
+.team-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+.team-heading h2 {
+  max-width: 15ch;
+  margin-top: 20px;
+}
 .team-intro {
-  max-width: 44ch;
-  margin-top: 16px;
+  max-width: 34ch;
+  font-size: var(--text-small);
 }
 .member-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .member-card {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  overflow: hidden;
   min-width: 0;
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-3);
-  background: var(--color-surface);
-  transition:
-    transform 0.3s var(--ease),
-    box-shadow 0.3s var(--ease);
-}
-.member-card.is-lead {
-  grid-column: span 2;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr;
-  border-color: transparent;
-  background: var(--color-text);
-  color: var(--color-surface);
 }
 .member-photo {
+  position: relative;
+  isolation: isolate;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  border-radius: var(--radius-2);
   background: var(--color-surface-alt);
 }
+/* Frame the original photographs as portraits without altering the files. */
 .member-photo img {
+  position: absolute;
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 60%;
-  transform: scale(1.6);
-  transform-origin: center 67%;
+  width: 240%;
+  max-width: none;
+  height: auto;
+  left: 50%;
+  top: -90%;
+  transform: translateX(-50%);
 }
-.is-lead .member-photo {
-  height: 100%;
-  aspect-ratio: auto;
-  min-height: 360px;
+.member-photo img[src$='rainer.jpeg'] {
+  left: 56%;
+}
+.member-photo img[src$='bima.jpeg'] {
+  left: 46%;
+}
+.member-photo img[src$='kiandra.jpeg'] {
+  left: 40%;
 }
 .member-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: clamp(20px, 2.4vw, 32px);
+  padding-top: 22px;
 }
-.is-lead .member-copy {
-  justify-content: center;
-}
-.member-top {
+.member-name-row {
   display: flex;
-  align-items: start;
+  align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  width: 100%;
-  margin-bottom: 24px;
 }
-.member-position {
-  color: var(--color-accent-text);
-  font-size: var(--text-label);
-  font-weight: 600;
-}
-.is-lead .member-position {
-  color: var(--color-on-dark-muted);
+.member-card h3 {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
 }
 .member-index {
-  font: 600 var(--text-label) / 1 var(--font-primary);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
   color: var(--color-text-muted);
-}
-.is-lead .member-index,
-.is-lead .member-focus {
-  color: var(--color-on-dark-muted);
+  font: 500 0.6875rem / 1 var(--font-primary);
+  font-variant-numeric: tabular-nums;
 }
 .member-specialty {
   margin-top: 8px;
-  color: inherit;
-  font-size: var(--text-small);
+  color: var(--color-text);
+  font-size: var(--text-label);
   font-weight: 600;
 }
-.member-card h3 {
-  font-size: 1.75rem;
+.member-position {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: var(--color-accent-text);
+  font-size: var(--text-label);
 }
-.is-lead h3 {
-  font-size: clamp(2rem, 4vw, 3rem);
+.member-position::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
 }
 .member-focus {
   margin-top: 16px;
-  color: var(--color-text-muted);
-  font-size: var(--text-small);
+  font-size: var(--text-label);
+  line-height: 1.65;
+}
+.team-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-divider);
+  font-size: var(--text-label);
+}
+.team-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--color-divider);
 }
 @media (hover: hover) and (pointer: fine) {
-  .member-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-media);
+  .team-footer a:hover {
+    color: var(--color-accent-text);
+    text-decoration-color: currentColor;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 1050px) {
   .member-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 36px;
   }
 }
-@media (max-width: 560px) {
+@media (max-width: 700px) {
+  .team-heading {
+    display: block;
+    margin-bottom: 32px;
+  }
+  .team-heading h2 {
+    max-width: none;
+  }
+  .team-intro {
+    margin-top: 20px;
+  }
+  .member-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+  }
+  .member-copy {
+    padding-top: 16px;
+  }
+}
+@media (max-width: 360px) {
   .member-grid {
     grid-template-columns: 1fr;
   }
-  .member-card.is-lead {
-    grid-column: auto;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-  }
-  .is-lead .member-photo {
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 4 / 5;
-  }
 }
-
 /* ---------- Contact ---------- */
 .contact-layout {
   display: grid;
