@@ -3,6 +3,7 @@ import { services, stages, questions, testimonials } from '../data/content';
 import LineTitle from '../components/LineTitle';
 import Button from '../components/Button';
 import ProjectCard from '../components/ProjectCard';
+import TeamSection from '../components/TeamSection';
 
 const hero = works.find((work) => work.id === 'smktelkom');
 
@@ -128,6 +129,8 @@ export default function Home({ onOpen }) {
           </Button>
         </div>
       </section>
+
+      <TeamSection />
 
       <section
         className="section container home-services"

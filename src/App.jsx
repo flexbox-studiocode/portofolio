@@ -38,7 +38,7 @@ const meta = {
   ],
   '/tentang': [
     'Tim Flexbox',
-    'Kenali tim Flexbox: Adit, Rainer, Fahkri, Bima, dan Kiandra, serta cara kami mengambil keputusan.',
+    'Kenali tim Flexbox: Adit, Rainer, Fakhri, Bima, dan Kiandra, serta cara kami mengambil keputusan.',
   ],
   '/kontak': [
     'Mari bahas website Anda',
