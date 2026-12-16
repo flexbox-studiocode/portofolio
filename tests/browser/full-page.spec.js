@@ -58,7 +58,7 @@ test('local fonts, all FAQ items and contact form hands off to WhatsApp', async 
   await expect(page.locator('.service-editorial-row')).toHaveCount(3);
   await expect(page.locator('.support-stages > li')).toHaveCount(4);
   const questions = page.locator('#faq details');
-  await expect(questions).toHaveCount(5);
+  await expect(questions).toHaveCount(17);
   for (const question of await questions.all()) {
     await question.locator('summary').focus();
     await page.keyboard.press('Enter');
@@ -70,10 +70,10 @@ test('local fonts, all FAQ items and contact form hands off to WhatsApp', async 
   await page.getByRole('link', { name: 'Bahas website bisnis' }).click();
   await expect(page).toHaveURL('/kontak');
   await expect(
-    page.getByRole('link', { name: '0851-3697-1361' }),
+    page.getByRole('link', { name: '0851-3697-1361', exact: true }),
   ).toHaveAttribute('href', 'https://wa.me/6285136971361');
   await expect(
-    page.getByRole('link', { name: 'admin@flexboxstudio.site' }),
+    page.getByRole('link', { name: 'admin@flexboxstudio.site', exact: true }),
   ).toHaveAttribute('href', 'mailto:admin@flexboxstudio.site');
   await expect(
     page.getByRole('contentinfo').getByRole('link', { name: /Instagram/ }),

@@ -96,6 +96,66 @@ export const questions = [
     answer:
       'Batas revisi, bantuan setelah peluncuran, dan kebutuhan pemeliharaan disepakati sebelum pekerjaan dimulai. Pembaruan tambahan dapat dibahas sebagai pekerjaan terpisah.',
   },
+  {
+    question: 'Usaha seperti apa yang bisa dibuatkan website?',
+    answer:
+      'Layanan kami ditujukan untuk UMKM dan usaha lokal, seperti kedai, toko, serta penyedia jasa. Ceritakan jenis usaha dan tujuan Anda agar kami bisa menilai kebutuhan halaman dan fiturnya.',
+  },
+  {
+    question: 'Saya belum punya gambaran website. Bisa mulai dari mana?',
+    answer:
+      'Mulai dengan menjelaskan usaha Anda, siapa pelanggannya, dan informasi apa yang sering mereka tanyakan. Contoh website yang Anda sukai juga membantu, tetapi tidak harus ada untuk memulai percakapan.',
+  },
+  {
+    question: 'Apa bedanya website bisnis dan katalog produk?',
+    answer:
+      'Website bisnis berfokus pada profil, layanan, dan cara menghubungi usaha Anda. Katalog berfokus pada daftar produk beserta foto dan detailnya. Keduanya bisa digabung jika memang dibutuhkan dan disepakati dalam lingkup pekerjaan.',
+  },
+  {
+    question: 'Apakah website nyaman dibuka di HP?',
+    answer:
+      'Tampilan disesuaikan untuk ponsel, tablet, dan desktop. Sebelum tayang, kami memeriksa keterbacaan teks, ukuran tombol, gambar, dan susunan konten di beberapa ukuran layar.',
+  },
+  {
+    question: 'Bisa menambahkan WhatsApp, Instagram, dan lokasi usaha?',
+    answer:
+      'Tautan WhatsApp, Instagram, dan lokasi usaha dapat dibahas sebagai bagian dari halaman kontak. Anda perlu menyiapkan nomor, akun, dan alamat yang benar agar pengunjung diarahkan ke tempat yang tepat.',
+  },
+  {
+    question: 'Apakah katalog bisa menerima pembayaran online?',
+    answer:
+      'Layanan katalog dasar menampilkan produk dan mengarahkan pemesanan ke kanal usaha Anda. Keranjang belanja, pembayaran online, dan pengelolaan transaksi memerlukan pembahasan fitur, biaya layanan pihak ketiga, serta lingkup tambahan.',
+  },
+  {
+    question: 'Bisa memperbaiki website yang sudah saya punya?',
+    answer:
+      'Bisa dibahas melalui layanan pembaruan website. Kirim alamat website dan jelaskan kendalanya. Sistem yang digunakan, akses yang tersedia, serta kondisi konten perlu diperiksa sebelum menentukan bagian yang bisa diperbarui.',
+  },
+  {
+    question: 'Apakah saya bisa mengubah isi website sendiri?',
+    answer:
+      'Kemampuan mengubah tulisan, foto, atau produk bergantung pada sistem yang dipilih. Jika Anda membutuhkan panel pengelolaan, sampaikan sejak awal agar fitur, akses, dan panduan penggunaannya masuk dalam pembahasan pekerjaan.',
+  },
+  {
+    question: 'Apakah website langsung muncul di halaman pertama Google?',
+    answer:
+      'Tidak ada jaminan posisi di hasil pencarian. Struktur halaman, judul, dan deskripsi bisa disiapkan agar isi website lebih mudah dipahami mesin pencari. Hasilnya juga dipengaruhi persaingan, kualitas konten, dan waktu pengindeksan.',
+  },
+  {
+    question: 'Apakah saya bisa meninjau desain sebelum website tayang?',
+    answer:
+      'Ada tahap peninjauan rancangan dan versi website sebelum peluncuran. Jadwal pemberian masukan serta batas revisi ditentukan bersama di awal agar perubahan bisa ditangani dengan jelas.',
+  },
+  {
+    question: 'Bagaimana pengaturan akses setelah website selesai?',
+    answer:
+      'Akun domain, hosting, akses pengelolaan, dan file yang diserahkan perlu dicantumkan dalam kesepakatan. Sampaikan jika Anda ingin memakai akun milik sendiri atau memiliki kebutuhan serah terima tertentu.',
+  },
+  {
+    question: 'Bagaimana cara memulai proyek dengan Flexbox?',
+    answer:
+      'Buka halaman Kontak, isi nama dan kebutuhan website, lalu lanjutkan ke WhatsApp. Anda juga bisa menghubungi kanal yang tercantum di sana. Setelah kebutuhan awal dipahami, lingkup, biaya, dan perkiraan waktu dibahas bersama.',
+  },
 ];
 
 export const titles = {

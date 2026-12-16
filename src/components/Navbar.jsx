@@ -36,7 +36,7 @@ export default function Navbar({ pathname, open, setOpen }) {
         <div className="nav-inner">
           <Brand />
           <nav aria-label="Navigasi utama">
-            {navigation.slice(1, 4).map(([href, label], i) => (
+            {navigation.slice(0, 4).map(([href, label], i) => (
               <a
                 key={href}
                 href={href}
