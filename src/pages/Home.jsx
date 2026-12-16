@@ -23,13 +23,14 @@ export default function Home({ onOpen }) {
             <LineTitle id="hero-title" lines={['Kenalan dengan', 'Flexbox.']} />
             <div className="hero-foot" data-hero-support>
               <p>
-                Kami startup teknologi yang berfokus pada pengembangan website,
-                desain UI/UX, dan solusi digital untuk UMKM serta usaha lokal.
+                Tim kecil di balik website, desain UI/UX, dan solusi digital
+                untuk usaha Anda. Dari membahas ide sampai siap digunakan, kami
+                kerjakan bersama.
               </p>
               <div className="hero-actions">
                 <Button href="/tentang">Kenali Flexbox</Button>
-                <a className="button-outline" href="/layanan">
-                  Lihat layanan
+                <a className="button-outline" href="/karya">
+                  Lihat karya
                 </a>
               </div>
             </div>
@@ -42,15 +43,27 @@ export default function Home({ onOpen }) {
             <p className="hero-brand-top">Desain & pengembangan digital</p>
             <div className="hero-brand-identity">
               <img src="/logo.svg" width="96" height="96" alt="" />
-              <span>
-                Flexbox<span className="hero-brand-dot">.</span>
-              </span>
-              <p>
-                Flexible Innovation
-                <br />
-                in Technology.
-              </p>
+              <div>
+                <span className="hero-brand-name">
+                  Flexbox<span className="hero-brand-dot">.</span>
+                </span>
+                <p>Flexible Innovation in Technology.</p>
+              </div>
             </div>
+            <dl className="hero-disciplines">
+              <div>
+                <dt>Website</dt>
+                <dd>Dibangun sesuai kebutuhan usaha.</dd>
+              </div>
+              <div>
+                <dt>UI/UX</dt>
+                <dd>Alur dan tampilan yang mudah dipakai.</dd>
+              </div>
+              <div>
+                <dt>Kolaborasi</dt>
+                <dd>Dari ide, peninjauan, hingga peluncuran.</dd>
+              </div>
+            </dl>
             <div className="hero-brand-bottom">
               <div className="studio-people" aria-hidden="true">
                 {team.map((member) => (
@@ -269,9 +282,12 @@ export default function Home({ onOpen }) {
             Pertanyaan umum
           </p>
           <h2 id="home-faq-title">Yang sering ditanyakan.</h2>
+          <a className="text-link home-faq-more" href="/layanan#faq">
+            Lihat semua {questions.length} pertanyaan
+          </a>
         </header>
         <div className="faq-list" data-reveal>
-          {questions.map((item) => (
+          {questions.slice(0, 4).map((item) => (
             <details key={item.question}>
               <summary>
                 {item.question}
