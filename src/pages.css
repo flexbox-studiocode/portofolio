@@ -25,15 +25,15 @@
 }
 .hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
   align-items: center;
   gap: clamp(32px, 4vw, 64px);
-  padding-top: clamp(136px, 12vw, 168px);
-  padding-bottom: clamp(56px, 7vw, 104px);
+  padding-top: clamp(128px, 11vw, 156px);
+  padding-bottom: clamp(48px, 6vw, 80px);
 }
 .hero-copy {
   display: grid;
-  gap: clamp(24px, 3vw, 36px);
+  gap: 24px;
   justify-items: start;
 }
 .hero .label {
@@ -47,12 +47,12 @@
 }
 .hero h1 {
   color: var(--color-text);
-  font-size: clamp(3rem, 1rem + 4.6vw, 5.75rem);
-  line-height: 1.04;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.5rem, 1.5rem + 2.5vw, 3.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
 }
 .hero h1 > span:last-child {
-  color: var(--color-brand-blue-strong);
+  color: var(--color-text);
 }
 .hero-foot {
   display: grid;
@@ -60,99 +60,70 @@
   padding-top: 0;
 }
 .hero-foot p {
-  max-width: 43ch;
-  font-size: 1.125rem;
+  max-width: 44ch;
+  font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--color-text-muted);
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-}
-/* Introduce the studio before showing project work. */
-.hero-brand-panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 28px;
-  padding: clamp(24px, 3vw, 40px);
-  border: 1px solid #cbdbea;
-  border-radius: 12px;
-  background: #f5f8fb;
-}
-.hero-brand-panel .hero-brand-top {
-  font-size: var(--text-label);
-  color: var(--color-accent-text);
-}
-.hero-brand-identity {
-  display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 24px;
 }
-.hero-brand-identity > img {
-  flex: none;
-  width: 56px;
-  height: 60px;
-}
-.hero-brand-name {
-  display: block;
-  color: #172c43;
-  font-size: clamp(2rem, 3.2vw, 3rem);
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: -0.055em;
-}
-.hero-brand-dot {
-  color: var(--color-brand-blue-strong);
-}
-.hero-brand-identity p {
-  margin-top: 8px;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-}
-.hero-disciplines {
+/* A quiet studio signature beside the introduction. */
+.hero-brand-panel {
   display: grid;
-  margin: 0;
+  justify-items: center;
+  align-content: center;
+  gap: 24px;
+  min-height: 280px;
 }
-.hero-disciplines > div {
-  display: grid;
-  grid-template-columns: 90px 1fr;
-  gap: 16px;
-  padding-block: 17px;
-  border-top: 1px solid #d5e1ee;
+.hero-brand-symbol {
+  width: clamp(112px, 12vw, 160px);
+  height: auto;
 }
-.hero-disciplines dt {
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-.hero-disciplines dd {
-  margin: 0;
+.hero-brand-panel p {
   color: var(--color-text-muted);
   font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.hero-work-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+  color: var(--color-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 .home-faq-more {
   margin-top: 24px;
   color: var(--color-accent-text);
 }
-.hero-brand-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  padding-top: 24px;
-  border-top: 1px solid #c8d6e5;
-}
-.hero-brand-bottom p {
-  font-size: var(--text-label);
-  line-height: 1.5;
-}
-.hero-brand-bottom .studio-people > span {
-  border-color: #eaf1f8;
-}
 @media (max-width: 1023px) {
   .hero-inner {
     grid-template-columns: 1fr;
+  }
+  .hero-brand-panel {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-divider);
+  }
+  .hero-brand-symbol {
+    width: 64px;
+  }
+  .hero-brand-panel p {
+    text-align: left;
+  }
+  .hero-actions {
+    gap: 12px;
   }
 }
 .hero .button {

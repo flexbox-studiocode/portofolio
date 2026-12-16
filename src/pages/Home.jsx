@@ -23,13 +23,13 @@ export default function Home({ onOpen }) {
             <LineTitle id="hero-title" lines={['Kenalan dengan', 'Flexbox.']} />
             <div className="hero-foot" data-hero-support>
               <p>
-                Tim kecil di balik website, desain UI/UX, dan solusi digital
-                untuk usaha Anda. Dari membahas ide sampai siap digunakan, kami
-                kerjakan bersama.
+                Kami membantu usaha lokal membangun website yang mudah
+                digunakan. Mulai dari desain hingga pengembangan, dikerjakan
+                oleh satu tim.
               </p>
               <div className="hero-actions">
                 <Button href="/tentang">Kenali Flexbox</Button>
-                <a className="button-outline" href="/karya">
+                <a className="hero-work-link" href="/karya">
                   Lihat karya
                 </a>
               </div>
@@ -40,50 +40,18 @@ export default function Home({ onOpen }) {
             data-hero-visual
             aria-label="Flexbox — Flexible Innovation in Technology"
           >
-            <p className="hero-brand-top">Desain & pengembangan digital</p>
-            <div className="hero-brand-identity">
-              <img src="/logo.svg" width="96" height="96" alt="" />
-              <div>
-                <span className="hero-brand-name">
-                  Flexbox<span className="hero-brand-dot">.</span>
-                </span>
-                <p>Flexible Innovation in Technology.</p>
-              </div>
-            </div>
-            <dl className="hero-disciplines">
-              <div>
-                <dt>Website</dt>
-                <dd>Dibangun sesuai kebutuhan usaha.</dd>
-              </div>
-              <div>
-                <dt>UI/UX</dt>
-                <dd>Alur dan tampilan yang mudah dipakai.</dd>
-              </div>
-              <div>
-                <dt>Kolaborasi</dt>
-                <dd>Dari ide, peninjauan, hingga peluncuran.</dd>
-              </div>
-            </dl>
-            <div className="hero-brand-bottom">
-              <div className="studio-people" aria-hidden="true">
-                {team.map((member) => (
-                  <span key={member.name}>
-                    <img
-                      src={member.photo}
-                      alt=""
-                      width="1066"
-                      height="1600"
-                      loading="eager"
-                    />
-                  </span>
-                ))}
-              </div>
-              <p>
-                Lima orang.
-                <br />
-                Satu tim yang saling melengkapi.
-              </p>
-            </div>
+            <img
+              className="hero-brand-symbol"
+              src="/logo.svg"
+              width="160"
+              height="160"
+              alt=""
+            />
+            <p>
+              Flexible Innovation
+              <br />
+              in Technology.
+            </p>
           </aside>
         </div>
       </section>
