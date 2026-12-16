@@ -807,6 +807,7 @@ button {
 .footer {
   margin-top: var(--space-section);
   padding-top: clamp(40px, 6vw, 72px);
+  overflow: clip;
   background: #142638;
   color: #fff;
 }
