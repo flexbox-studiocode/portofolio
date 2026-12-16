@@ -73,6 +73,10 @@ export default function Contact() {
         </aside>
         <div className="contact-form-column" data-reveal>
           <form className="contact-form" onSubmit={sendWhatsApp}>
+            <div className="contact-form-heading">
+              <h2>Tulis kebutuhan Anda.</h2>
+              <p>Pesan disiapkan di sini, lalu Anda kirim lewat WhatsApp.</p>
+            </div>
             <p className="support-note">Semua kolom wajib diisi.</p>
             <div className="contact-field">
               <label htmlFor="contact-name">Nama Anda</label>
@@ -92,10 +96,15 @@ export default function Contact() {
                 id="contact-needs"
                 name="needs"
                 rows={7}
+                aria-describedby="contact-needs-help"
                 required
                 maxLength={4000}
                 placeholder="Ceritakan usaha Anda dan apa yang ingin Anda tampilkan di website."
               />
+              <p id="contact-needs-help">
+                Boleh singkat: jenis usaha, website yang dibutuhkan, dan rencana
+                waktunya.
+              </p>
             </div>
             <button className="button" type="submit">
               Lanjut ke WhatsApp <span aria-hidden="true">↗</span>

@@ -34,16 +34,16 @@
   --font-primary: 'Figtree', sans-serif;
 
   --text-display: clamp(4rem, 1rem + 13vw, 13rem);
-  --text-h1: clamp(2.75rem, 1.6rem + 4.2vw, 5.25rem);
-  --text-h2: clamp(2.125rem, 1.4rem + 2.6vw, 3.75rem);
+  --text-h1: clamp(2.5rem, 1.4rem + 3vw, 4rem);
+  --text-h2: clamp(1.875rem, 1.25rem + 2vw, 2.75rem);
   --text-h3: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
   --text-body: 1.0625rem;
   --text-small: 0.9375rem;
   --text-label: 0.8125rem;
 
   --radius-1: 12px;
-  --radius-2: 16px;
-  --radius-3: 20px;
+  --radius-2: 10px;
+  --radius-3: 12px;
   --radius-pill: 999px;
 
   --space-section: clamp(4rem, 7.5vw, 7rem);
@@ -120,10 +120,8 @@ button {
   color: var(--color-on-accent);
 }
 :focus-visible {
-  outline: 2px solid transparent;
-  box-shadow:
-    0 0 0 2px var(--color-text),
-    0 0 0 5px var(--color-accent);
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 4px;
   border-radius: 6px;
 }
 .container {
@@ -468,22 +466,26 @@ button {
 
 /* ---------- Section heading ---------- */
 .page-intro {
-  padding-top: clamp(140px, 18vw, 220px);
+  padding-top: clamp(136px, 12vw, 168px);
   padding-bottom: 48px;
 }
 .page-intro h1 {
-  margin-block: 20px 24px;
+  margin-block: 16px 20px;
   max-width: 16ch;
 }
 .page-intro > p {
   font-size: 1.1875rem;
+}
+.page-intro > .eyebrow {
+  font-size: var(--text-label);
+  color: var(--color-accent-text);
 }
 .section-heading {
   display: flex;
   align-items: end;
   justify-content: space-between;
   gap: 32px;
-  margin-bottom: clamp(40px, 5vw, 64px);
+  margin-bottom: clamp(28px, 3.5vw, 44px);
 }
 .section-heading h2 {
   margin-top: 16px;
@@ -536,11 +538,12 @@ button {
   display: flex;
   flex-direction: column;
   width: 100%;
-  padding: 8px;
-  border: 0;
+  padding: 0;
   border-radius: var(--radius-3);
   background: var(--color-surface);
   border: 1px solid var(--color-divider);
+  overflow: hidden;
+  transition: border-color 0.2s var(--ease);
   box-shadow: none;
   text-align: left;
   cursor: pointer;
@@ -549,7 +552,9 @@ button {
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: var(--radius-2);
+  border-radius: 0;
+  flex: none;
+  border-bottom: 1px solid var(--color-divider);
 }
 .project-image > .project-preview,
 .project-image > .project-shot {
@@ -578,7 +583,10 @@ button {
 }
 @media (hover: hover) and (pointer: fine) {
   .project-open:hover .project-image > :first-child {
-    transform: scale(1.03);
+    transform: scale(1.02);
+  }
+  .project-open:hover {
+    border-color: #91acc7;
   }
   .project-open:is(:hover, :focus-visible) .project-cutout {
     transform: rotate(45deg);
@@ -587,7 +595,14 @@ button {
 .project-meta {
   display: grid;
   gap: 8px;
-  padding: 18px 14px 14px;
+  padding: 24px;
+}
+.project-meta .eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.025em;
+}
+.project-meta .eyebrow::before {
+  display: none;
 }
 .project-card-title {
   font-size: 1.5rem;
@@ -797,6 +812,9 @@ button {
 }
 .footer p {
   color: #bdcbd9;
+}
+.footer :focus-visible {
+  outline-color: #b8d9fb;
 }
 .footer-invitation {
   display: grid;

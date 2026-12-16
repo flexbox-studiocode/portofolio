@@ -1,5 +1,6 @@
 import { services, stages, questions, titles } from '../data/content';
 import '../pages.css';
+import FaqList from '../components/FaqList';
 
 export default function Services() {
   return (
@@ -32,6 +33,7 @@ export default function Services() {
           {services.map((service) => (
             <article
               className="service-editorial-row"
+              id={`layanan-${service.number}`}
               key={service.number}
               data-reveal
             >
@@ -95,16 +97,8 @@ export default function Services() {
             Punya pertanyaan lain? <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <div className="support-faq-list" data-reveal>
-          {questions.map((item) => (
-            <details key={item.question}>
-              <summary>
-                {item.question}
-                <span className="faq-indicator" aria-hidden="true" />
-              </summary>
-              <p>{item.answer}</p>
-            </details>
-          ))}
+        <div className="support-faq-content" data-reveal>
+          <FaqList questions={questions} searchable />
         </div>
       </section>
       <section className="container support-bottom-cta" data-reveal>

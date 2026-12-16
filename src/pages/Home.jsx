@@ -1,15 +1,10 @@
 import works from '../data/works';
-import {
-  services,
-  stages,
-  questions,
-  testimonials,
-  team,
-} from '../data/content';
+import { services, stages, questions, testimonials } from '../data/content';
 import LineTitle from '../components/LineTitle';
 import Button from '../components/Button';
 import ProjectCard from '../components/ProjectCard';
 import TeamSection from '../components/TeamSection';
+import FaqList from '../components/FaqList';
 
 export default function Home({ onOpen }) {
   return (
@@ -69,39 +64,18 @@ export default function Home({ onOpen }) {
         className="section container studio"
         aria-labelledby="studio-title"
       >
-        <div className="studio-board" data-reveal>
-          <div className="studio-board-top">
-            <img src="/logo.svg" alt="" width="32" height="32" />
-            <span>Independent digital studio</span>
-          </div>
-          <p className="studio-board-title">
-            Ide Anda.
-            <br />
-            Kami bangun
-            <br />
-            <span>bersama.</span>
-          </p>
-          <div className="studio-board-bottom">
-            <div className="studio-people" aria-hidden="true">
-              {team.slice(0, 3).map((member) => (
-                <span key={member.name}>
-                  <img
-                    src={member.photo}
-                    alt=""
-                    width="1066"
-                    height="1600"
-                    loading="lazy"
-                  />
-                </span>
-              ))}
-            </div>
-            <p>
-              Lima orang.
-              <br />
-              Desain hingga pengembangan.
-            </p>
-          </div>
-        </div>
+        <figure className="studio-photo" data-reveal="media">
+          <img
+            src="/images/process-meeting.jpg"
+            alt="Tim berdiskusi dan mengembangkan website bersama di depan laptop"
+            width="2048"
+            height="1536"
+            loading="lazy"
+          />
+          <figcaption>
+            Diskusi, desain, dan pengembangan dalam satu tim.
+          </figcaption>
+        </figure>
         <div className="studio-copy" data-reveal>
           <p className="label" data-index="01">
             Tentang studio
@@ -141,6 +115,12 @@ export default function Home({ onOpen }) {
               <span className="service-number">{service.number}</span>
               <h3>{service.title}</h3>
               <p>{service.audience}</p>
+              <a
+                className="text-link service-detail-link"
+                href={`/layanan#layanan-${service.number}`}
+              >
+                Lihat detail layanan
+              </a>
             </article>
           ))}
           <div className="service-card-dark-wrap" data-reveal>
@@ -254,16 +234,8 @@ export default function Home({ onOpen }) {
             Lihat semua {questions.length} pertanyaan
           </a>
         </header>
-        <div className="faq-list" data-reveal>
-          {questions.slice(0, 4).map((item) => (
-            <details key={item.question}>
-              <summary>
-                {item.question}
-                <span className="faq-indicator" aria-hidden="true" />
-              </summary>
-              <p>{item.answer}</p>
-            </details>
-          ))}
+        <div data-reveal>
+          <FaqList questions={questions.slice(0, 4)} />
         </div>
       </section>
 
