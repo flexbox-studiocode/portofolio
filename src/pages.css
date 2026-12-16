@@ -80,7 +80,7 @@
   min-height: 280px;
 }
 .hero-brand-symbol {
-  width: clamp(112px, 12vw, 160px);
+  width: clamp(220px, 22vw, 300px);
   height: auto;
 }
 .hero-brand-panel p {
@@ -117,7 +117,7 @@
     border-top: 1px solid var(--color-divider);
   }
   .hero-brand-symbol {
-    width: 64px;
+    width: 88px;
   }
   .hero-brand-panel p {
     text-align: left;
