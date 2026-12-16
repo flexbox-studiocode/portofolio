@@ -964,6 +964,18 @@ button {
   inset: 0 var(--space-gutter) auto;
   border-top: 1px solid #34485c;
 }
+.footer .footer-wordmark {
+  max-width: none;
+  margin: 0;
+  padding: 24px var(--space-gutter) 0;
+  color: var(--color-accent);
+  font-size: clamp(4rem, 24vw, 22rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  text-align: center;
+  white-space: nowrap;
+}
 .back-top {
   display: inline-flex;
   align-items: center;

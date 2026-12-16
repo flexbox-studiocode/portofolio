@@ -90,6 +90,9 @@ export default function Footer({ scrollTo }) {
           Kembali ke atas <span aria-hidden="true">↑</span>
         </button>
       </div>
+      <p className="footer-wordmark" aria-hidden="true">
+        Flexbox
+      </p>
     </footer>
   );
 }
